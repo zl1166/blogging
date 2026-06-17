@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="About" description={`About ${SITE.author}`}>
+  <div class="page-header">
+    <h1 class="page-title">About</h1>
+  </div>
+
+  <div class="about-content prose">
+    <!-- TODO: Replace with your actual bio -->
+    <p>
+      Hi, I'm <strong>{SITE.author}</strong>. {SITE.tagline}
+    </p>
+
+    <p>
+      I write roughly once a week about what I'm building, thinking about, or learning.
+      Topics lean toward ML systems, AI agents, and software engineering fundamentals.
+    </p>
+
+    <h2>Background</h2>
+    <p>
+      <!-- Add your background here -->
+      Replace this section with your actual background, experience, and interests.
+    </p>
+
+    <h2>Currently</h2>
+    <p>
+      <!-- What are you working on right now? -->
+      Describe what you're currently working on or thinking about.
+    </p>
+
+    <h2>Get in touch</h2>
+    <p>
+      Find me on <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      or <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </p>
+  </div>
+</BaseLayout>

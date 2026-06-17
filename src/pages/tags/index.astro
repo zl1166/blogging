@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+const tagCounts = posts.reduce<Record<string, number>>((acc, post) => {
+  for (const tag of post.data.tags) {
+    acc[tag] = (acc[tag] ?? 0) + 1;
+  }
+  return acc;
+}, {});
+
+const tags = Object.entries(tagCounts).sort(([a], [b]) => a.localeCompare(b));
+---
+
+<BaseLayout title="Tags" description="Browse posts by tag">
+  <div class="page-header">
+    <h1 class="page-title">Tags</h1>
+    <p class="page-description">{tags.length} tag{tags.length !== 1 ? 's' : ''}</p>
+  </div>
+
+  <div class="all-tags">
+    {tags.map(([tag, count]) => (
+      <a class="tag" href={`/tags/${tag}`}>
+        #{tag} <span class="tag-count">{count}</span>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

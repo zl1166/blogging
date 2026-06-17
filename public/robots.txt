@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: Replace with your actual domain
+Sitemap: https://your-blog.pages.dev/sitemap-index.xml

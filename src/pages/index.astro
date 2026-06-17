@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+const recent = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+---
+
+<BaseLayout title={SITE.name} description={SITE.tagline}>
+  <div class="home-bio">
+    <h1 class="home-name">{SITE.author}</h1>
+    <p class="home-tagline">{SITE.tagline}</p>
+    <div class="home-links">
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+        GitHub &nearr;
+      </a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn &nearr;
+      </a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/about">About</a>
+    </div>
+  </div>
+
+  <p class="section-heading">Recent posts</p>
+  <div class="post-list">
+    {recent.map(post => <PostCard post={post} />)}
+  </div>
+
+  {allPosts.length > 5 && (
+    <p style="margin-top: 1.5rem;">
+      <a href="/blog">All posts &rarr;</a>
+    </p>
+  )}
+</BaseLayout>
